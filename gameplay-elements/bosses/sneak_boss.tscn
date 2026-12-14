@@ -4,6 +4,9 @@
 [ext_resource type="Shader" uid="uid://cjo3oo6xq6ppo" path="res://gameplay-elements/shaders/celshader.gdshader" id="2_dgtoh"]
 [ext_resource type="Texture2D" uid="uid://cxkahe6u325xi" path="res://gameplay-elements/shaders/colorgradient.tres" id="3_htr55"]
 [ext_resource type="Texture2D" uid="uid://dmfydmdgl0paw" path="res://gameplay-elements/shaders/fresnelgradient.tres" id="4_p6t42"]
+[ext_resource type="Script" uid="uid://caaqxcmdob72w" path="res://scripts/mode_state_machine.gd" id="5_htr55"]
+[ext_resource type="Script" uid="uid://b67xj6wef2lop" path="res://scripts/state.gd" id="6_c4bye"]
+[ext_resource type="Script" uid="uid://bcw8lgq8vjksu" path="res://scripts/statemachine.gd" id="6_p6t42"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_c4bye"]
 
@@ -76,3 +79,32 @@ shape = SubResource("SphereShape3D_xojx5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="sightLine" unique_id=347943499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048553467, 0.59139633, 2.0146372)
 shape = SubResource("BoxShape3D_xojx5")
+
+[node name="PhaseMachine" type="Node" parent="." unique_id=1770660901]
+script = ExtResource("5_htr55")
+
+[node name="Patrol" type="Node" parent="PhaseMachine" unique_id=1519429053]
+script = ExtResource("6_c4bye")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="PatrolPhaseMachine" type="Node" parent="." unique_id=144411264]
+script = ExtResource("6_p6t42")
+
+[node name="Patrol" type="Node" parent="PatrolPhaseMachine" unique_id=728338196]
+script = ExtResource("6_c4bye")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Investigate" type="Node" parent="PatrolPhaseMachine" unique_id=330483706]
+script = ExtResource("6_c4bye")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Scan" type="Node" parent="PatrolPhaseMachine" unique_id=1147842085]
+script = ExtResource("6_c4bye")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Chase" type="Node" parent="PatrolPhaseMachine" unique_id=800140085]
+script = ExtResource("6_c4bye")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="SecondaryTBAMachine" type="Node" parent="." unique_id=876666958]
+script = ExtResource("6_p6t42")
