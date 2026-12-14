@@ -92,6 +92,7 @@ var dmg=20
 var can_explode= false
 var is_exploding= false
 
+var can_move=true
 var handinstance
 var handinstances:Array[Area3D]=[]
 
@@ -120,6 +121,7 @@ func _ready() -> void:
 	Signalbus.connect("explosivemode", Callable(self, "on_explosive"))
 	Signalbus.connect("hardmode", Callable(self, "on_hard"))
 	Signalbus.connect("normalmode", Callable(self, "on_normal"))
+	animation_player.play("idle")
 	
 
 func on_burnout():
@@ -214,7 +216,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("fire"):
 		fire()
 	
-	if !is_exploding and !is_floorslamming:
+	if !is_exploding and !is_floorslamming and can_move:
 		movement(delta)
 	move_and_slide()
 
@@ -623,21 +625,27 @@ func snap():
 func enable_hand_1():
 	#hand_1_col.disabled = false
 	spawn_hand_col("l")
+	
+	
 
 
 func disable_hand_1():
 	#hand_1_col.disabled = true
 	kill_hand_col()
+	
 
 
 func enable_hand_2():
 	#hand_2_col.disabled = false
 	spawn_hand_col("r")
+	
+	
 
 
 func disable_hand_2():
 	#hand_2_col.disabled = true
 	kill_hand_col()
+	
 
 func spawn_hand_col(side):
 	var handinstance = HAND_COL.instantiate()
@@ -657,73 +665,13 @@ func kill_hand_col():
 			instance.queue_free()
 	handinstances.clear()
 	
+	
 
 func charge_manager_inc(amt:int):
 	charge_manager.increase_charge(amt);
 
-func _on_basicanims_animation_finished(anim_name: StringName) -> void:
-	if anim_name=="hit_one" or anim_name=="hit_two" or anim_name=="hit_three":
-		hand_1_col.disabled=true
-		hand_2_col.disabled=true
-		
-		is_attacking=false
-		if is_snapping:
-			is_snapping = false
-			snap_target = null
-		
 
 #right hand
-
-func _on_hand_2_area_body_entered(body: Node3D) -> void:
-	
-	
-	if body.is_in_group("Enemy"):
-		spawn_hit_effect(handr)
-		if is_snapping:
-			body.queue_free()
-		var kd = global_position.direction_to(body.global_position)
-		kd.y=0;
-		var kv = 25
-		body.get_knockback(kd,kv,dmg)
-		charge_manager.increase_charge(20)
-	
-	if body.is_in_group("Battery"):
-		spawn_hit_effect(handr)
-		body.set_status()
-	
-	if body.is_in_group("Charger"):
-		spawn_hit_effect(handr)
-		body.reduce_charge(25)
-		charge_manager.increase_charge(50)
-		
-
-#left hand
-
-func _on_hand_1_area_body_entered(body: Node3D) -> void:
-	
-	
-	
-	if body.is_in_group("Enemy"):
-		if is_snapping:
-			body.queue_free()
-		spawn_hit_effect(handl)
-		var kd = global_position.direction_to(body.global_position)
-		kd.y=0;
-		var kv = 10
-		body.get_knockback(kd,kv,dmg)
-		charge_manager.increase_charge(20)
-	
-	if body.is_in_group("Battery"):
-		spawn_hit_effect(handl)
-		body.set_status()
-	
-	if body.is_in_group("Charger"):
-		spawn_hit_effect(handl)
-		body.reduce_charge(25)
-		charge_manager.increase_charge(50)
-		
-		
-		
 
 
 
@@ -779,8 +727,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name=="larsv1animations/floorslam":
 		is_floorslamming=false
 	if anim_name=="uppercut" or anim_name=="downstrike" or anim_name=="downstrikerev":
-		hand_1_col.disabled=true
-		hand_2_col.disabled=true
+	
 		kill_hand_col()
 		
 		is_attacking=false
