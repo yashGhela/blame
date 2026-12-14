@@ -1,3 +1,78 @@
 [gd_scene format=3 uid="uid://lwt0accpdc00"]
 
+[ext_resource type="Shader" uid="uid://505mpqnvv57c" path="res://gameplay-elements/shaders/outline.gdshader" id="1_xojx5"]
+[ext_resource type="Shader" uid="uid://cjo3oo6xq6ppo" path="res://gameplay-elements/shaders/celshader.gdshader" id="2_dgtoh"]
+[ext_resource type="Texture2D" uid="uid://cxkahe6u325xi" path="res://gameplay-elements/shaders/colorgradient.tres" id="3_htr55"]
+[ext_resource type="Texture2D" uid="uid://dmfydmdgl0paw" path="res://gameplay-elements/shaders/fresnelgradient.tres" id="4_p6t42"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c4bye"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a082f"]
+render_priority = 0
+shader = ExtResource("1_xojx5")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2jxwe"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_a082f")
+shader = ExtResource("2_dgtoh")
+shader_parameter/albedo = Color(0.5921569, 0.23529412, 0.28627452, 1)
+shader_parameter/color_gradient = ExtResource("3_htr55")
+shader_parameter/fresnel_gradient = ExtResource("4_p6t42")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xojx5"]
+render_priority = 0
+shader = ExtResource("1_xojx5")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgtoh"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_xojx5")
+shader = ExtResource("2_dgtoh")
+shader_parameter/albedo = Color(0.5921569, 0.23529412, 0.28627452, 1)
+shader_parameter/color_gradient = ExtResource("3_htr55")
+shader_parameter/fresnel_gradient = ExtResource("4_p6t42")
+
+[sub_resource type="BoxMesh" id="BoxMesh_65f4v"]
+material = SubResource("ShaderMaterial_dgtoh")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xojx5"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xojx5"]
+radius = 2.1166735
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xojx5"]
+size = Vector3(2.3013306, 1, 3.8758545)
+
 [node name="SneakBoss" type="CharacterBody3D" unique_id=1824012772]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1832521380]
+transform = Transform3D(1, 0, 0, 0, 2.1209304, 0, 0, 0, 1.422905, 0, 0, 0)
+mesh = SubResource("BoxMesh_c4bye")
+surface_material_override/0 = SubResource("ShaderMaterial_2jxwe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1526220139]
+transform = Transform3D(1.2885315, 0, 0.27520192, 0, 0.16033357, 0, -1.2763556, 0, 0.27782747, -0.76458913, 0, 0)
+mesh = SubResource("BoxMesh_65f4v")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=646209317]
+transform = Transform3D(-0.95962155, 0, 0.33183232, 0, 0.16033357, 0, -1.5390007, 0, -0.2069092, 0.8533346, 0, 0.1484414)
+mesh = SubResource("BoxMesh_65f4v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=384974746]
+transform = Transform3D(1, 0, 0, 0, 2.1209304, 0, 0, 0, 1.422905, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_xojx5")
+
+[node name="closeArea" type="Area3D" parent="." unique_id=1331409095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="closeArea" unique_id=434763125]
+shape = SubResource("SphereShape3D_xojx5")
+
+[node name="sightLine" type="Area3D" parent="." unique_id=617228229]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sightLine" unique_id=347943499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048553467, 0.59139633, 2.0146372)
+shape = SubResource("BoxShape3D_xojx5")
