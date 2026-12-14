@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 
 const HIT_EFFECT = preload("res://effects/hit_particles.tscn")
+const HAND_COL = preload("res://gameplay-elements/handcol.tscn")
 
 var SPEED = 9.0
 const JUMP_VELOCITY = 4.5
@@ -91,6 +92,9 @@ var dmg=20
 var can_explode= false
 var is_exploding= false
 
+var handinstance
+var handinstances:Array[Area3D]=[]
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		yaw -= event.relative.x * mouse_sens
@@ -115,7 +119,6 @@ func _ready() -> void:
 	Signalbus.connect("burnoutmode", Callable(self, "on_burnout"))
 	Signalbus.connect("explosivemode", Callable(self, "on_explosive"))
 	Signalbus.connect("hardmode", Callable(self, "on_hard"))
-	Signalbus.connect("snapmode", Callable(self, "on_snap"))
 	Signalbus.connect("normalmode", Callable(self, "on_normal"))
 	
 
@@ -135,10 +138,6 @@ func on_hard():
 	PHASE_JUMP_FORCE= 20.0
 	dmg=30
 
-func on_snap():
-	reset()
-	can_snap=true
-
 
 func on_normal():
 	reset()
@@ -149,7 +148,6 @@ func reset():
 	PHASE_JUMP_FORCE=15.0
 	can_run=true
 	dmg=20
-	can_snap=false
 	can_explode=false
 
 
@@ -178,6 +176,11 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		return
 	
+	var l3_just_pressed = Input.is_action_just_pressed("l3_action")
+	var r3_just_pressed = Input.is_action_just_pressed("r3_action")
+	
+	var l3_held = Input.is_action_pressed("l3_action")
+	var r3_held = Input.is_action_pressed("r3_action")
 	
 	if Input.is_action_just_pressed("hit"):
 		
@@ -191,15 +194,16 @@ func _physics_process(delta: float) -> void:
 			2: play_action("downstrike"); SPEED = 11.0
 			3: play_action("downstrikerev"); SPEED = 12.0
 	
-	if Input.is_action_just_pressed("snap") and can_snap and not can_explode:
+	if Input.is_action_just_pressed("snap"):
 		if is_snapping:
 			return
 		
 		if is_on_floor():
 			snap()
-		elif not is_on_floor():
-			airsnap()
-	elif Input.is_action_just_pressed("snap") and can_explode:
+
+	
+	
+	if (l3_just_pressed and r3_held) or (r3_just_pressed and l3_held) and can_explode:
 		explode()
 			
 			
@@ -617,19 +621,41 @@ func snap():
 
 
 func enable_hand_1():
-	hand_1_col.disabled = false
+	#hand_1_col.disabled = false
+	spawn_hand_col("l")
 
 
 func disable_hand_1():
-	hand_1_col.disabled = true
+	#hand_1_col.disabled = true
+	kill_hand_col()
 
 
 func enable_hand_2():
-	hand_2_col.disabled = false
+	#hand_2_col.disabled = false
+	spawn_hand_col("r")
 
 
 func disable_hand_2():
-	hand_2_col.disabled = true
+	#hand_2_col.disabled = true
+	kill_hand_col()
+
+func spawn_hand_col(side):
+	var handinstance = HAND_COL.instantiate()
+	
+	if side=="r":
+		handinstance.hand=handr
+		handr.add_child(handinstance)
+	else:
+		handinstance.hand=handl
+		handl.add_child(handinstance)
+	
+	handinstances.append(handinstance)
+
+func kill_hand_col():
+	for instance in handinstances:
+		if is_instance_valid(instance):
+			instance.queue_free()
+	handinstances.clear()
 	
 
 func charge_manager_inc(amt:int):
@@ -755,6 +781,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name=="uppercut" or anim_name=="downstrike" or anim_name=="downstrikerev":
 		hand_1_col.disabled=true
 		hand_2_col.disabled=true
+		kill_hand_col()
 		
 		is_attacking=false
 		if is_snapping:

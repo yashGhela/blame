@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://m18uglncnk5n"]
+
+[ext_resource type="Script" uid="uid://dkatakk4tjyqr" path="res://scripts/handcol.gd" id="1_1hxgf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_njhd2"]
+radius = 0.64566875
+
+[node name="handcol" type="Area3D" unique_id=431229959]
+script = ExtResource("1_1hxgf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=900236319]
+shape = SubResource("SphereShape3D_njhd2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
