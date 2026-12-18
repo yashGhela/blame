@@ -113,12 +113,20 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=467995959]
 environment = SubResource("Environment_7v2gh")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=103344179]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=103344179 groups=["Floor"]]
 mesh = SubResource("BoxMesh_80ttd")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1886228326]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=102319723]
+shape = SubResource("ConcavePolygonShape3D_cp67o")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1228182088 groups=["Floor"]]
+mesh = SubResource("BoxMesh_80ttd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=1097676137]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=534608914]
 shape = SubResource("ConcavePolygonShape3D_cp67o")
 
 [node name="Playerthirdpers" parent="." unique_id=1172021385 instance=ExtResource("2_7v2gh")]
