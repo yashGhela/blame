@@ -55,7 +55,7 @@ func hit():
 	
 
 func wait():
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	
 	wait_done=true
 

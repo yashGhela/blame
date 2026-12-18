@@ -513,14 +513,18 @@ pathStart = NodePath("../pincer2Start")
 [node name="pincer2Start" type="Node3D" parent="Team1" unique_id=525728824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.040306, 1.1458347, -25.443869)
 
-[node name="Baton10" parent="Team1" unique_id=879126372 instance=ExtResource("8_fx7vd")]
+[node name="Baton10" parent="Team1" unique_id=879126372 node_paths=PackedStringArray("pathStart") instance=ExtResource("8_fx7vd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.56693, 1.9999981, -22.37223)
+pathStart = NodePath("BatonStart")
 
-[node name="BatonStart" type="Node3D" parent="Team1" unique_id=1650086395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.674095, 1.1422234, -22.538065)
+[node name="BatonStart" type="Node3D" parent="Team1/Baton10" unique_id=1650086395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.107162476, -0.85777473, -0.16583443)
 
-[node name="Striker" parent="Team1" unique_id=1226916100 instance=ExtResource("9_fx7vd")]
+[node name="Striker" parent="Team1" unique_id=1226916100 node_paths=PackedStringArray("pathStart") instance=ExtResource("9_fx7vd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.453125, 1.999999, -26.612026)
+pathStart = NodePath("strikerStart")
+
+[node name="strikerStart" type="Node3D" parent="Team1/Striker" unique_id=1606240699]
 
 [node name="Team2" type="Node" parent="." unique_id=625737230]
 script = ExtResource("8_y04a3")
