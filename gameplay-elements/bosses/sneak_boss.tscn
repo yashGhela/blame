@@ -106,5 +106,9 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 script = ExtResource("6_c4bye")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
+[node name="Stun" type="Node" parent="PatrolPhaseMachine" unique_id=781611093]
+script = ExtResource("6_c4bye")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
 [node name="SecondaryTBAMachine" type="Node" parent="." unique_id=876666958]
 script = ExtResource("6_p6t42")

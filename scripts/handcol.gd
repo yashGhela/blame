@@ -18,7 +18,7 @@ func _on_body_entered(body: Node3D) -> void:
 		player.spawn_hit_effect(hand)
 		var kd = global_position.direction_to(body.global_position)
 		kd.y=0;
-		var kv = 10
+		var kv = 5
 		body.get_knockback(kd,kv,dmg)
 		player.charge_manager.increase_charge(20)
 	

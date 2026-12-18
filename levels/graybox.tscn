@@ -81,6 +81,13 @@ points = PackedVector3Array(1.899765, 4, 1.899765, 2, 3.899765, 1.899765, 1.8997
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b1vc1"]
 points = PackedVector3Array(1.899765, 4, 1.899765, 2, 3.899765, 1.899765, 1.899765, 4, -1.9001566, -1.9001566, 4, 1.899765, 1.899765, 3.899765, 2, 2, 3.899765, -1.9001566, 2, 0.09984338, 1.899765, 1.899765, 3.899765, -2, -1.9001566, 4, -1.9001566, -2, 3.899765, 1.899765, -1.9001566, 3.899765, 2, 1.899765, 0.09984338, 2, 2, 0.09984338, -1.9001566, 1.899765, 0, 1.899765, 1.899765, 0.09984338, -2, -1.9001566, 3.899765, -2, -2, 3.899765, -1.9001566, -2, 0.09984338, 1.899765, -1.9001566, 0.09984338, 2, 1.899765, 0, -1.9001566, -1.9001566, 0, 1.899765, -1.9001566, 0.09984338, -2, -2, 0.09984338, -1.9001566, -1.9001566, 0, -1.9001566)
 
+[sub_resource type="Curve3D" id="Curve3D_u0hem"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -74.07714, 0.2998166, -32.300797, 0, 0, 0, 0, 0, 0, -74.077, 0.3, -22.766),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_knidj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdle5"]
@@ -88,13 +95,6 @@ albedo_texture = ExtResource("16_knidj")
 
 [sub_resource type="BoxMesh" id="BoxMesh_y04a3"]
 material = SubResource("StandardMaterial3D_hdle5")
-
-[sub_resource type="Curve3D" id="Curve3D_u0hem"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -74.07714, 0.2998166, -32.300797, 0, 0, 0, 0, 0, 0, -74.077, 0.3, -22.766),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ff7h8"]
 vertices = PackedVector3Array(-85.16236, 1.499999, -28.014107, -81.41236, 1.499999, -28.264107, -81.91236, 1.499999, -28.514107, -81.91236, 1.499999, -33.264107, -79.16236, 1.499999, -33.514107, -79.16236, 1.499999, -36.014107, -85.16236, 1.499999, -36.014107, -67.66236, 1.499999, -23.764107, -67.41236, 1.499999, -22.264107, -65.91236, 1.499999, -22.264107, -65.91236, 1.499999, -36.014107, -76.66236, 1.499999, -33.264107, -76.66236, 1.499999, -28.764107, -69.91236, 1.499999, -23.764107, -80.66236, 5.249999, -32.514107, -80.66236, 5.249999, -29.264107, -77.66236, 5.249999, -29.264107, -77.66236, 5.249999, -32.514107, -80.66236, 1.499999, -32.264107, -80.66236, 1.499999, -29.514107, -77.91236, 1.499999, -29.514107, -77.91236, 1.499999, -32.264107, -67.66236, 1.499999, -20.514107, -65.91236, 1.499999, -18.764107, -78.91236, 1.499999, -18.764107, -70.41236, 1.499999, -20.514107, -70.66236, 1.499999, -23.264107, -76.91236, 1.499999, -28.264107, -78.91236, 1.499999, -28.264107, -85.16236, 1.499999, -18.764107, -69.41236, 3.499999, -22.764107, -69.41236, 3.499999, -21.514107, -68.41236, 3.499999, -21.514107, -68.41236, 3.499999, -22.764107, -69.41236, 1.499999, -22.514107, -69.41236, 1.499999, -21.764107, -68.66236, 1.499999, -21.764107, -68.66236, 1.499999, -22.514107)
@@ -488,6 +488,40 @@ mesh = ExtResource("6_705in")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CubePrototypeLargeB5/StaticBody3D" unique_id=1173375742]
 shape = SubResource("ConvexPolygonShape3D_nie3d")
 
+[node name="Team1" parent="." unique_id=1693086865 instance=ExtResource("15_ff7h8")]
+contextLevel = "Patrol"
+
+[node name="Path3D" type="Path3D" parent="Team1" unique_id=1117146022]
+curve = SubResource("Curve3D_u0hem")
+
+[node name="PathStart" type="Node3D" parent="Team1/Path3D" unique_id=1099812217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.077, 0.3, -32.301)
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Team1/Path3D" unique_id=429072525]
+transform = Transform3D(-0.9999987, -2.7806565e-10, -1.4456089e-05, 0, 0.9999992, -1.9235149e-05, 1.4456092e-05, -1.9235164e-05, -0.9999985, -74.07714, 0.2998166, -32.300797)
+
+[node name="pincer7" parent="Team1/Path3D/PathFollow3D" unique_id=1966355649 node_paths=PackedStringArray("pathStart", "path", "pathFollow") instance=ExtResource("7_fybl5")]
+transform = Transform3D(-1.0000013, 0, 1.445613e-05, -2.7806607e-10, 1.0000007, -1.9235193e-05, -1.4456133e-05, -1.9235207e-05, -1.0000014, -2.4555588, 1.7001376, -2.345644)
+pathStart = NodePath("../../PathStart")
+path = NodePath("../..")
+pathFollow = NodePath("..")
+
+[node name="pincer" parent="Team1" unique_id=2139333681 node_paths=PackedStringArray("pathStart") instance=ExtResource("7_fybl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.982056, 1.9753392, -25.426107)
+pathStart = NodePath("../pincer2Start")
+
+[node name="pincer2Start" type="Node3D" parent="Team1" unique_id=525728824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.040306, 1.1458347, -25.443869)
+
+[node name="Baton10" parent="Team1" unique_id=879126372 instance=ExtResource("8_fx7vd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.56693, 1.9999981, -22.37223)
+
+[node name="BatonStart" type="Node3D" parent="Team1" unique_id=1650086395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.674095, 1.1422234, -22.538065)
+
+[node name="Striker" parent="Team1" unique_id=1226916100 instance=ExtResource("9_fx7vd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.453125, 1.999999, -26.612026)
+
 [node name="Team2" type="Node" parent="." unique_id=625737230]
 script = ExtResource("8_y04a3")
 contextLevel = "Area"
@@ -550,289 +584,291 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.388235, -4.680561, 9.570435
 [node name="Door" parent="Monitor" unique_id=2130594673 instance=ExtResource("10_nie3d")]
 transform = Transform3D(-2.5505597e-07, 0, -5.8350005, 0, 5.8349996, 0, 5.8350005, 0, -2.5505597e-07, 13.0659895, -6.1606007, -1.4526138)
 
-[node name="railing" parent="." unique_id=454326787 instance=ExtResource("13_3lb85")]
+[node name="railing" type="Node3D" parent="." unique_id=803742031]
+
+[node name="railing" parent="railing" unique_id=454326787 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.315964, 17.205082, 9.256039)
 
-[node name="railing2" parent="." unique_id=311494182 instance=ExtResource("13_3lb85")]
+[node name="railing2" parent="railing" unique_id=311494182 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.245388, 17.205082, 9.256039)
 
-[node name="railing16" parent="." unique_id=790720756 instance=ExtResource("13_3lb85")]
+[node name="railing16" parent="railing" unique_id=790720756 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.277283, 17.205082, 9.256039)
 
-[node name="railing17" parent="." unique_id=1791876559 instance=ExtResource("13_3lb85")]
+[node name="railing17" parent="railing" unique_id=1791876559 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.915306, 17.205082, 9.256039)
 
-[node name="railing3" parent="." unique_id=1671723305 instance=ExtResource("13_3lb85")]
+[node name="railing3" parent="railing" unique_id=1671723305 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.194317, 17.205082, 9.256039)
 
-[node name="railing4" parent="." unique_id=159932860 instance=ExtResource("13_3lb85")]
+[node name="railing4" parent="railing" unique_id=159932860 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.394302, 17.205082, 9.256039)
 
-[node name="railing18" parent="." unique_id=110691576 instance=ExtResource("13_3lb85")]
+[node name="railing18" parent="railing" unique_id=110691576 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.315964, 17.205082, 33.90142)
 
-[node name="railing19" parent="." unique_id=913230928 instance=ExtResource("13_3lb85")]
+[node name="railing19" parent="railing" unique_id=913230928 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.245388, 17.205082, 33.90142)
 
-[node name="railing20" parent="." unique_id=1445668102 instance=ExtResource("13_3lb85")]
+[node name="railing20" parent="railing" unique_id=1445668102 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.277283, 17.205082, 33.90142)
 
-[node name="railing21" parent="." unique_id=851672180 instance=ExtResource("13_3lb85")]
+[node name="railing21" parent="railing" unique_id=851672180 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.915306, 17.205082, 33.90142)
 
-[node name="railing22" parent="." unique_id=1513465920 instance=ExtResource("13_3lb85")]
+[node name="railing22" parent="railing" unique_id=1513465920 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.194317, 17.205082, 33.90142)
 
-[node name="railing23" parent="." unique_id=675020187 instance=ExtResource("13_3lb85")]
+[node name="railing23" parent="railing" unique_id=675020187 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.204773, 17.205082, 33.90142)
 
-[node name="railing24" parent="." unique_id=788072516 instance=ExtResource("13_3lb85")]
+[node name="railing24" parent="railing" unique_id=788072516 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.10388, 17.205082, 25.153316)
 
-[node name="railing26" parent="." unique_id=131720643 instance=ExtResource("13_3lb85")]
+[node name="railing26" parent="railing" unique_id=131720643 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.86303, 17.205082, 25.153316)
 
-[node name="railing28" parent="." unique_id=1579163374 instance=ExtResource("13_3lb85")]
+[node name="railing28" parent="railing" unique_id=1579163374 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.10388, 17.205082, 17.99031)
 
-[node name="railing29" parent="." unique_id=448407202 instance=ExtResource("13_3lb85")]
+[node name="railing29" parent="railing" unique_id=448407202 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.86303, 17.205082, 17.99031)
 
-[node name="railing30" parent="." unique_id=621716418 instance=ExtResource("13_3lb85")]
+[node name="railing30" parent="railing" unique_id=621716418 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.387463, 17.205082, 17.99031)
 
-[node name="railing31" parent="." unique_id=1887194873 instance=ExtResource("13_3lb85")]
+[node name="railing31" parent="railing" unique_id=1887194873 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.14661, 17.205082, 17.99031)
 
-[node name="railing36" parent="." unique_id=47897830 instance=ExtResource("13_3lb85")]
+[node name="railing36" parent="railing" unique_id=47897830 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.14661, 17.205082, 25.198883)
 
-[node name="railing37" parent="." unique_id=985954385 instance=ExtResource("13_3lb85")]
+[node name="railing37" parent="railing" unique_id=985954385 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.177296, 24.167793, 24.37529)
 
-[node name="railing40" parent="." unique_id=1683220926 instance=ExtResource("13_3lb85")]
+[node name="railing40" parent="railing" unique_id=1683220926 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -61.83159, 24.167793, 29.014597)
 
-[node name="railing41" parent="." unique_id=370098827 instance=ExtResource("13_3lb85")]
+[node name="railing41" parent="railing" unique_id=370098827 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -61.83159, 24.167793, 25.913694)
 
-[node name="railing42" parent="." unique_id=72794623 instance=ExtResource("13_3lb85")]
+[node name="railing42" parent="railing" unique_id=72794623 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -69.96233, 24.167793, 29.014597)
 
-[node name="railing43" parent="." unique_id=1613679129 instance=ExtResource("13_3lb85")]
+[node name="railing43" parent="railing" unique_id=1613679129 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -69.96233, 24.167793, 25.913694)
 
-[node name="railing44" parent="." unique_id=1158057415 instance=ExtResource("13_3lb85")]
+[node name="railing44" parent="railing" unique_id=1158057415 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 36.537292)
 
-[node name="railing45" parent="." unique_id=645268863 instance=ExtResource("13_3lb85")]
+[node name="railing45" parent="railing" unique_id=645268863 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 33.436386)
 
-[node name="railing46" parent="." unique_id=1772501759 instance=ExtResource("13_3lb85")]
+[node name="railing46" parent="railing" unique_id=1772501759 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 43.552807)
 
-[node name="railing47" parent="." unique_id=1880740146 instance=ExtResource("13_3lb85")]
+[node name="railing47" parent="railing" unique_id=1880740146 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 40.4519)
 
-[node name="railing48" parent="." unique_id=2072066079 instance=ExtResource("13_3lb85")]
+[node name="railing48" parent="railing" unique_id=2072066079 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 50.524113)
 
-[node name="railing49" parent="." unique_id=1667362181 instance=ExtResource("13_3lb85")]
+[node name="railing49" parent="railing" unique_id=1667362181 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 47.423206)
 
-[node name="railing50" parent="." unique_id=1552190793 instance=ExtResource("13_3lb85")]
+[node name="railing50" parent="railing" unique_id=1552190793 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 57.547825)
 
-[node name="railing51" parent="." unique_id=962681098 instance=ExtResource("13_3lb85")]
+[node name="railing51" parent="railing" unique_id=962681098 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 54.44692)
 
-[node name="railing52" parent="." unique_id=1638078810 instance=ExtResource("13_3lb85")]
+[node name="railing52" parent="railing" unique_id=1638078810 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 64.43545)
 
-[node name="railing53" parent="." unique_id=1072901447 instance=ExtResource("13_3lb85")]
+[node name="railing53" parent="railing" unique_id=1072901447 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 61.33454)
 
-[node name="railing54" parent="." unique_id=36481861 instance=ExtResource("13_3lb85")]
+[node name="railing54" parent="railing" unique_id=36481861 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 71.297386)
 
-[node name="railing56" parent="." unique_id=576462550 instance=ExtResource("13_3lb85")]
+[node name="railing56" parent="railing" unique_id=576462550 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 75.13554)
 
-[node name="railing57" parent="." unique_id=878854069 instance=ExtResource("13_3lb85")]
+[node name="railing57" parent="railing" unique_id=878854069 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -74.689674, 30.87939, 76.56725)
 
-[node name="railing58" parent="." unique_id=528318198 instance=ExtResource("13_3lb85")]
+[node name="railing58" parent="railing" unique_id=528318198 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -70.605606, 30.87939, 76.56725)
 
-[node name="railing59" parent="." unique_id=1666519470 instance=ExtResource("13_3lb85")]
+[node name="railing59" parent="railing" unique_id=1666519470 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -74.689674, 30.87939, 32.091614)
 
-[node name="railing60" parent="." unique_id=922955754 instance=ExtResource("13_3lb85")]
+[node name="railing60" parent="railing" unique_id=922955754 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -70.605606, 30.87939, 32.091614)
 
-[node name="railing61" parent="." unique_id=1000019831 instance=ExtResource("13_3lb85")]
+[node name="railing61" parent="railing" unique_id=1000019831 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -60.65325, 30.87939, 32.091614)
 
-[node name="railing62" parent="." unique_id=819660619 instance=ExtResource("13_3lb85")]
+[node name="railing62" parent="railing" unique_id=819660619 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -56.569183, 30.87939, 32.091614)
 
-[node name="railing63" parent="." unique_id=1021131837 instance=ExtResource("13_3lb85")]
+[node name="railing63" parent="railing" unique_id=1021131837 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -60.65325, 30.87939, 76.4808)
 
-[node name="railing64" parent="." unique_id=1987221643 instance=ExtResource("13_3lb85")]
+[node name="railing64" parent="railing" unique_id=1987221643 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1.0000001, 0, -4.3711392e-08, 0, 1, 0, 4.3711392e-08, 0, 1.0000001, -56.569183, 30.87939, 76.4808)
 
-[node name="railing55" parent="." unique_id=250706896 instance=ExtResource("13_3lb85")]
+[node name="railing55" parent="railing" unique_id=250706896 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -76.70138, 30.87939, 68.19648)
 
-[node name="railing65" parent="." unique_id=1773193995 instance=ExtResource("13_3lb85")]
+[node name="railing65" parent="railing" unique_id=1773193995 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 36.537292)
 
-[node name="railing66" parent="." unique_id=883143225 instance=ExtResource("13_3lb85")]
+[node name="railing66" parent="railing" unique_id=883143225 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 33.436386)
 
-[node name="railing67" parent="." unique_id=1894451455 instance=ExtResource("13_3lb85")]
+[node name="railing67" parent="railing" unique_id=1894451455 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 43.552807)
 
-[node name="railing68" parent="." unique_id=873830716 instance=ExtResource("13_3lb85")]
+[node name="railing68" parent="railing" unique_id=873830716 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 40.4519)
 
-[node name="railing70" parent="." unique_id=775171513 instance=ExtResource("13_3lb85")]
+[node name="railing70" parent="railing" unique_id=775171513 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 47.423206)
 
-[node name="railing71" parent="." unique_id=1002951768 instance=ExtResource("13_3lb85")]
+[node name="railing71" parent="railing" unique_id=1002951768 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 57.547825)
 
-[node name="railing73" parent="." unique_id=686361431 instance=ExtResource("13_3lb85")]
+[node name="railing73" parent="railing" unique_id=686361431 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 64.43545)
 
-[node name="railing74" parent="." unique_id=424108516 instance=ExtResource("13_3lb85")]
+[node name="railing74" parent="railing" unique_id=424108516 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 61.33454)
 
-[node name="railing75" parent="." unique_id=963297127 instance=ExtResource("13_3lb85")]
+[node name="railing75" parent="railing" unique_id=963297127 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 71.297386)
 
-[node name="railing76" parent="." unique_id=1497222182 instance=ExtResource("13_3lb85")]
+[node name="railing76" parent="railing" unique_id=1497222182 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 75.13554)
 
-[node name="railing77" parent="." unique_id=998795866 instance=ExtResource("13_3lb85")]
+[node name="railing77" parent="railing" unique_id=998795866 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -54.68135, 30.87939, 68.19648)
 
-[node name="railing78" parent="." unique_id=772291062 instance=ExtResource("13_3lb85")]
+[node name="railing78" parent="railing" unique_id=772291062 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 36.537292)
 
-[node name="railing79" parent="." unique_id=1738611708 instance=ExtResource("13_3lb85")]
+[node name="railing79" parent="railing" unique_id=1738611708 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 33.436386)
 
-[node name="railing81" parent="." unique_id=92643112 instance=ExtResource("13_3lb85")]
+[node name="railing81" parent="railing" unique_id=92643112 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 40.4519)
 
-[node name="railing82" parent="." unique_id=1553671646 instance=ExtResource("13_3lb85")]
+[node name="railing82" parent="railing" unique_id=1553671646 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 50.524113)
 
-[node name="railing83" parent="." unique_id=1338663826 instance=ExtResource("13_3lb85")]
+[node name="railing83" parent="railing" unique_id=1338663826 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 47.423206)
 
-[node name="railing84" parent="." unique_id=206532 instance=ExtResource("13_3lb85")]
+[node name="railing84" parent="railing" unique_id=206532 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 57.547825)
 
-[node name="railing85" parent="." unique_id=1273863763 instance=ExtResource("13_3lb85")]
+[node name="railing85" parent="railing" unique_id=1273863763 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 54.44692)
 
-[node name="railing86" parent="." unique_id=899897556 instance=ExtResource("13_3lb85")]
+[node name="railing86" parent="railing" unique_id=899897556 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 64.43545)
 
-[node name="railing87" parent="." unique_id=1241797236 instance=ExtResource("13_3lb85")]
+[node name="railing87" parent="railing" unique_id=1241797236 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 61.33454)
 
-[node name="railing89" parent="." unique_id=1010605608 instance=ExtResource("13_3lb85")]
+[node name="railing89" parent="railing" unique_id=1010605608 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 75.13554)
 
-[node name="railing90" parent="." unique_id=208484502 instance=ExtResource("13_3lb85")]
+[node name="railing90" parent="railing" unique_id=208484502 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -62.228146, 30.87939, 68.19648)
 
-[node name="railing91" parent="." unique_id=1612969185 instance=ExtResource("13_3lb85")]
+[node name="railing91" parent="railing" unique_id=1612969185 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 36.537292)
 
-[node name="railing92" parent="." unique_id=1688812036 instance=ExtResource("13_3lb85")]
+[node name="railing92" parent="railing" unique_id=1688812036 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 33.436386)
 
-[node name="railing93" parent="." unique_id=1129525727 instance=ExtResource("13_3lb85")]
+[node name="railing93" parent="railing" unique_id=1129525727 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 43.552807)
 
-[node name="railing95" parent="." unique_id=1327589647 instance=ExtResource("13_3lb85")]
+[node name="railing95" parent="railing" unique_id=1327589647 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 50.524113)
 
-[node name="railing96" parent="." unique_id=1747225541 instance=ExtResource("13_3lb85")]
+[node name="railing96" parent="railing" unique_id=1747225541 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 47.423206)
 
-[node name="railing98" parent="." unique_id=1795914391 instance=ExtResource("13_3lb85")]
+[node name="railing98" parent="railing" unique_id=1795914391 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 54.44692)
 
-[node name="railing99" parent="." unique_id=611978747 instance=ExtResource("13_3lb85")]
+[node name="railing99" parent="railing" unique_id=611978747 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 64.43545)
 
-[node name="railing100" parent="." unique_id=552730572 instance=ExtResource("13_3lb85")]
+[node name="railing100" parent="railing" unique_id=552730572 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 61.33454)
 
-[node name="railing102" parent="." unique_id=433519194 instance=ExtResource("13_3lb85")]
+[node name="railing102" parent="railing" unique_id=433519194 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 75.13554)
 
-[node name="railing103" parent="." unique_id=1160310635 instance=ExtResource("13_3lb85")]
+[node name="railing103" parent="railing" unique_id=1160310635 instance=ExtResource("13_3lb85")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, -68.40538, 30.87939, 68.19648)
 
-[node name="railing38" parent="." unique_id=1460273847 instance=ExtResource("13_3lb85")]
+[node name="railing38" parent="railing" unique_id=1460273847 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.89261, 24.167793, 24.37529)
 
-[node name="railing39" parent="." unique_id=1667355800 instance=ExtResource("13_3lb85")]
+[node name="railing39" parent="railing" unique_id=1667355800 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.50346, 24.167793, 24.37529)
 
-[node name="railing32" parent="." unique_id=792557398 instance=ExtResource("13_3lb85")]
+[node name="railing32" parent="railing" unique_id=792557398 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.80414, 17.205082, 17.99031)
 
-[node name="railing33" parent="." unique_id=1327746938 instance=ExtResource("13_3lb85")]
+[node name="railing33" parent="railing" unique_id=1327746938 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.563286, 17.205082, 17.99031)
 
-[node name="railing34" parent="." unique_id=1797788837 instance=ExtResource("13_3lb85")]
+[node name="railing34" parent="railing" unique_id=1797788837 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.16133, 17.205082, 17.99031)
 
-[node name="railing35" parent="." unique_id=1648960681 instance=ExtResource("13_3lb85")]
+[node name="railing35" parent="railing" unique_id=1648960681 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -69.71279, 17.205082, 20.014389)
 
-[node name="railing27" parent="." unique_id=503886576 instance=ExtResource("13_3lb85")]
+[node name="railing27" parent="railing" unique_id=503886576 instance=ExtResource("13_3lb85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.625168, 17.205082, 25.153316)
 
-[node name="railing5" parent="." unique_id=1838894142 instance=ExtResource("13_3lb85")]
+[node name="railing5" parent="railing" unique_id=1838894142 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-5.35735e-08, 0, -1, 0, 1, 0, 1.2256188, 0, -4.371139e-08, -46.23816, 17.205082, 11.284575)
 
-[node name="railing6" parent="." unique_id=164429305 instance=ExtResource("13_3lb85")]
+[node name="railing6" parent="railing" unique_id=164429305 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -46.23816, 17.205082, 15.677014)
 
-[node name="railing7" parent="." unique_id=1455045376 instance=ExtResource("13_3lb85")]
+[node name="railing7" parent="railing" unique_id=1455045376 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -46.23816, 17.205082, 28.381798)
 
-[node name="railing25" parent="." unique_id=2063816823 instance=ExtResource("13_3lb85")]
+[node name="railing25" parent="railing" unique_id=2063816823 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -46.23816, 17.205082, 26.744675)
 
-[node name="railing8" parent="." unique_id=1806744088 instance=ExtResource("13_3lb85")]
+[node name="railing8" parent="railing" unique_id=1806744088 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -46.23816, 17.205082, 32.21121)
 
-[node name="railing10" parent="." unique_id=268026141 instance=ExtResource("13_3lb85")]
+[node name="railing10" parent="railing" unique_id=268026141 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.610779, 17.205082, 32.21121)
 
-[node name="railing11" parent="." unique_id=431250058 instance=ExtResource("13_3lb85")]
+[node name="railing11" parent="railing" unique_id=431250058 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.610779, 17.205082, 20.476776)
 
-[node name="railing12" parent="." unique_id=812049583 instance=ExtResource("13_3lb85")]
+[node name="railing12" parent="railing" unique_id=812049583 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.610779, 17.205082, 24.306187)
 
-[node name="railing13" parent="." unique_id=1014777573 instance=ExtResource("13_3lb85")]
+[node name="railing13" parent="railing" unique_id=1014777573 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.610779, 17.205082, 12.879168)
 
-[node name="railing15" parent="." unique_id=1822261626 instance=ExtResource("13_3lb85")]
+[node name="railing15" parent="railing" unique_id=1822261626 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.610779, 17.205082, 9.046467)
 
-[node name="railing14" parent="." unique_id=1976996641 instance=ExtResource("13_3lb85")]
+[node name="railing14" parent="railing" unique_id=1976996641 instance=ExtResource("13_3lb85")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.610779, 17.205082, 16.708578)
 
 [node name="Charger" parent="." unique_id=1844265222 instance=ExtResource("14_d52os")]
@@ -842,7 +878,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.874023, 5.4996767, -8.127
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.51199, 5.499676, -5.9784927)
 
 [node name="DistObject" parent="." unique_id=219182607 instance=ExtResource("15_dg0o1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.868744, 0.5, -13.940242)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.62636, 1.005424, -27.87498)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DistObject" unique_id=48317951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4875418, 0)
@@ -851,40 +887,6 @@ shape = SubResource("BoxShape3D_knidj")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DistObject" unique_id=1974684364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46215665, 0)
 mesh = SubResource("BoxMesh_y04a3")
-
-[node name="Team1" parent="." unique_id=1693086865 instance=ExtResource("15_ff7h8")]
-contextLevel = "Patrol"
-
-[node name="Path3D" type="Path3D" parent="Team1" unique_id=1117146022]
-curve = SubResource("Curve3D_u0hem")
-
-[node name="PathStart" type="Node3D" parent="Team1/Path3D" unique_id=1099812217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.077, 0.3, -32.301)
-
-[node name="PathFollow3D" type="PathFollow3D" parent="Team1/Path3D" unique_id=429072525]
-transform = Transform3D(-0.9999987, -2.7806565e-10, -1.4456089e-05, 0, 0.9999992, -1.9235149e-05, 1.4456092e-05, -1.9235164e-05, -0.9999985, -74.07714, 0.2998166, -32.300797)
-
-[node name="pincer7" parent="Team1/Path3D/PathFollow3D" unique_id=1966355649 node_paths=PackedStringArray("pathStart", "path", "pathFollow") instance=ExtResource("7_fybl5")]
-transform = Transform3D(-1.0000013, 0, 1.445613e-05, -2.7806607e-10, 1.0000007, -1.9235193e-05, -1.4456133e-05, -1.9235207e-05, -1.0000014, -2.4555588, 1.7001376, -2.345644)
-pathStart = NodePath("../../PathStart")
-path = NodePath("../..")
-pathFollow = NodePath("..")
-
-[node name="pincer" parent="Team1" unique_id=2139333681 node_paths=PackedStringArray("pathStart") instance=ExtResource("7_fybl5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.982056, 1.9753392, -25.426107)
-pathStart = NodePath("../pincer2Start")
-
-[node name="pincer2Start" type="Node3D" parent="Team1" unique_id=525728824]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.040306, 1.1458347, -25.443869)
-
-[node name="Baton10" parent="Team1" unique_id=879126372 instance=ExtResource("8_fx7vd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.56693, 1.9999981, -22.37223)
-
-[node name="BatonStart" type="Node3D" parent="Team1" unique_id=1650086395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.674095, 1.1422234, -22.538065)
-
-[node name="Striker" parent="Team1" unique_id=1226916100 instance=ExtResource("9_fx7vd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.453125, 1.999999, -26.612026)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1595734884]
 navigation_mesh = SubResource("NavigationMesh_ff7h8")
