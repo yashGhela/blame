@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://bqp1t5oxvej21" path="res://gameplay-elements/enemy_team.tscn" id="15_ff7h8"]
 [ext_resource type="ArrayMesh" uid="uid://cir7rx5sbowwg" path="res://addons/kaykit_prototype_bits/Assets/obj/Cube_Prototype_Small.obj" id="15_u0hem"]
 [ext_resource type="Texture2D" uid="uid://bbprxlsi1wtim" path="res://addons/proto-csgs/textures/red/texture_03.png" id="16_knidj"]
+[ext_resource type="PackedScene" uid="uid://cqf2pi3j3ufbf" path="res://gameplay-elements/death_screen.tscn" id="21_u66yo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_80ttd"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -34,11 +35,11 @@ sky = SubResource("Sky_cp67o")
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7v2gh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y04a3"]
 albedo_texture = ExtResource("1_cp67o")
 
 [sub_resource type="BoxMesh" id="BoxMesh_80ttd"]
-material = SubResource("StandardMaterial3D_7v2gh")
+material = SubResource("StandardMaterial3D_y04a3")
 size = Vector3(400, 1, 400)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cp67o"]
@@ -919,3 +920,5 @@ mesh = ExtResource("5_4vge4")
 [node name="CubePrototypeSmall6" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=272886114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.912704, 1.0372181, -22.071724)
 mesh = ExtResource("15_u0hem")
+
+[node name="DeathScreen" parent="." unique_id=324362399 instance=ExtResource("21_u66yo")]

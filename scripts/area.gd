@@ -4,6 +4,8 @@ extends Node
 #this might need to work by area not world
 
 @onready var player:CharacterBody3D = get_tree().get_first_node_in_group("Player")
+@onready var death_screen: CanvasLayer = $DeathScreen
+
 
 
 func _ready() -> void:
@@ -11,6 +13,10 @@ func _ready() -> void:
 	Signalbus.connect("disruption",Callable(self,"on_disruption"))
 
 #if a disruption occurs signal 
+
+func _process(delta: float) -> void:
+	if player.health<=0:
+		death_screen.visible=true
 
 func on_disruption(location):
 	print(location)

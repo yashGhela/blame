@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cqf2pi3j3ufbf"]
+
+[ext_resource type="Script" uid="uid://epgu73sxx16j" path="res://scripts/death_screen.gd" id="1_mesfh"]
+
+[node name="DeathScreen" type="CanvasLayer" unique_id=324362399]
+visible = false
+script = ExtResource("1_mesfh")
+
+[node name="Label" type="Label" parent="." unique_id=1579183755]
+offset_left = 764.0
+offset_top = 410.0
+offset_right = 1104.0
+offset_bottom = 521.0
+theme_override_font_sizes/font_size = 81
+text = "You died"
+
+[node name="Button" type="Button" parent="." unique_id=404303691]
+offset_left = 781.0
+offset_top = 563.0
+offset_right = 1080.0
+offset_bottom = 651.0
+theme_override_font_sizes/font_size = 49
+text = "Respawn"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
