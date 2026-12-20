@@ -942,7 +942,7 @@ mesh = ExtResource("15_u0hem")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.84334, 1.004317, -20.623869)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticItem" unique_id=1739270634]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+transform = Transform3D(1.21, 0, 0, 0, 1.21, 0, 0, 0, 1.21, 0, 0.63320494, 0)
 mesh = SubResource("BoxMesh_7nec5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticItem" unique_id=21173033]
@@ -953,7 +953,7 @@ shape = SubResource("ConvexPolygonShape3D_jaj7l")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.509895, 1.1216674, -24.887783)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticItem2" unique_id=1212556138]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+transform = Transform3D(1.015, 0, 0, 0, 1.015, 0, 0, 0, 1.015, 0, 0.63320494, 0)
 mesh = SubResource("BoxMesh_7nec5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticItem2" unique_id=766248068]
@@ -964,7 +964,7 @@ shape = SubResource("ConvexPolygonShape3D_jaj7l")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.53307, 1.6941376, -25.711678)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticItem3" unique_id=1231905993]
-transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0.63320494, 0)
 mesh = SubResource("BoxMesh_7nec5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticItem3" unique_id=175647727]
