@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://doo4dfjcrvsem"]
+
+[ext_resource type="Script" uid="uid://kuyn87wo7uqf" path="res://scripts/heavy.gd" id="1_dfhtf"]
+[ext_resource type="Shader" uid="uid://505mpqnvv57c" path="res://gameplay-elements/shaders/outline.gdshader" id="1_n4al2"]
+[ext_resource type="Shader" uid="uid://cjo3oo6xq6ppo" path="res://gameplay-elements/shaders/celshader.gdshader" id="2_rcgax"]
+[ext_resource type="Texture2D" uid="uid://cxkahe6u325xi" path="res://gameplay-elements/shaders/colorgradient.tres" id="3_dfhtf"]
+[ext_resource type="Texture2D" uid="uid://dmfydmdgl0paw" path="res://gameplay-elements/shaders/fresnelgradient.tres" id="4_u4rv4"]
+[ext_resource type="Script" uid="uid://b67xj6wef2lop" path="res://scripts/state.gd" id="5_rcgax"]
+[ext_resource type="Script" uid="uid://dc2yid6r7i7er" path="res://scripts/heavy/idle.gd" id="7_u4rv4"]
+[ext_resource type="Script" uid="uid://di3olxt6teslb" path="res://scripts/patrol_context.gd" id="8_j5uf1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j5uf1"]
+render_priority = 0
+shader = ExtResource("1_n4al2")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5y5vu"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_j5uf1")
+shader = ExtResource("2_rcgax")
+shader_parameter/albedo = Color(0.9998173, 0.3243569, 0.2591901, 1)
+shader_parameter/color_gradient = ExtResource("3_dfhtf")
+shader_parameter/fresnel_gradient = ExtResource("4_u4rv4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_jtcld"]
+material = SubResource("ShaderMaterial_5y5vu")
+size = Vector3(1, 1.94, 1.475)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4al2"]
+render_priority = 0
+shader = ExtResource("1_n4al2")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rcgax"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_n4al2")
+shader = ExtResource("2_rcgax")
+shader_parameter/albedo = Color(0.58134305, 0.13961014, 0.25994164, 1)
+shader_parameter/color_gradient = ExtResource("3_dfhtf")
+shader_parameter/fresnel_gradient = ExtResource("4_u4rv4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_dfhtf"]
+material = SubResource("ShaderMaterial_rcgax")
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n4al2"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_n4al2"]
+points = PackedVector3Array(0.5, 0.97, 0.7375, -0.5, 0.97, 0.7375, 0.5, -0.97, 0.7375, 0.5, 0.97, -0.7375, -0.5, 0.97, -0.7375, -0.5, -0.97, 0.7375, 0.5, -0.97, -0.7375, -0.5, -0.97, -0.7375)
+
+[sub_resource type="Animation" id="Animation_n4al2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.6356077, 0, -1.2169094)]
+}
+
+[sub_resource type="Animation" id="Animation_rcgax"]
+resource_name = "swing"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.2, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.6356077, 0, -1.2169094), Vector3(1.507938, 0, -0.077178776), Vector3(1.507938, 0, -0.077178776), Vector3(0.6356077, 0, -1.2169094)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dfhtf"]
+_data = {
+&"RESET": SubResource("Animation_n4al2"),
+&"swing": SubResource("Animation_rcgax")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dfhtf"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4rv4"]
+bg_color = Color(0.20885223, 0.21486989, 0.24036837, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5uf1"]
+bg_color = Color(0.71084154, 0.2374247, 0.23473942, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u4rv4"]
+size = Vector3(1, 1, 3.5625)
+
+[node name="Heavy" type="CharacterBody3D" unique_id=1481859671]
+script = ExtResource("1_dfhtf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1210085867]
+mesh = SubResource("BoxMesh_jtcld")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=562380560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6356077, 0, -1.2169094)
+mesh = SubResource("BoxMesh_dfhtf")
+
+[node name="hitzone" type="Area3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1040319205]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/MeshInstance3D/hitzone" unique_id=1559253018]
+shape = SubResource("BoxShape3D_n4al2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1310916133]
+shape = SubResource("ConvexPolygonShape3D_n4al2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1579313101]
+libraries/ = SubResource("AnimationLibrary_dfhtf")
+
+[node name="Mode" type="Node" parent="." unique_id=100087410]
+
+[node name="Patrol" type="Node" parent="Mode" unique_id=328868608]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Attack" type="Node" parent="Mode" unique_id=853256152]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="PatrolStateMachine" type="Node" parent="." unique_id=1698286568]
+
+[node name="Idle" type="Node" parent="PatrolStateMachine" unique_id=2029845069]
+script = ExtResource("7_u4rv4")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="AttackStateMachine" type="Node" parent="." unique_id=484564584]
+
+[node name="Approach" type="Node" parent="AttackStateMachine" unique_id=329009120]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Idle" type="Node" parent="AttackStateMachine" unique_id=2078848807]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Attack" type="Node" parent="AttackStateMachine" unique_id=557028336]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Cooldown" type="Node" parent="AttackStateMachine" unique_id=280836390]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Stun" type="Node" parent="AttackStateMachine" unique_id=353986818]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Block" type="Node" parent="AttackStateMachine" unique_id=244560527]
+script = ExtResource("5_rcgax")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=444249258]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 1.1932182, 0)
+texture = SubResource("ViewportTexture_dfhtf")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2014747972]
+size = Vector2i(180, 102)
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=2120479428]
+offset_right = 183.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_u4rv4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j5uf1")
+rounded = true
+show_percentage = false
+
+[node name="stateLabel" type="Label" parent="SubViewport" unique_id=438915212]
+offset_left = -2.0
+offset_top = 30.0
+offset_right = 115.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 30
+text = "NoState"
+
+[node name="subStateLabel" type="Label" parent="SubViewport" unique_id=403381784]
+offset_left = 2.0
+offset_top = 69.0
+offset_right = 112.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 26
+text = "subState"
+
+[node name="Timer" type="Timer" parent="." unique_id=1166711649]
+
+[node name="PatrolVision" type="Area3D" parent="." unique_id=184625213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3338287, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PatrolVision" unique_id=1397891681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.238413)
+shape = SubResource("BoxShape3D_u4rv4")
+
+[node name="PatrolContext" type="Node" parent="." unique_id=927973889 node_paths=PackedStringArray("parent")]
+script = ExtResource("8_j5uf1")
+parent = NodePath("")
+
+[connection signal="body_entered" from="MeshInstance3D/MeshInstance3D/hitzone" to="." method="_on_hitzone_body_entered"]

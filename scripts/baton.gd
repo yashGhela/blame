@@ -100,11 +100,6 @@ func investigate_trigger(loc):
 	
 
 
-func _on_hitzone_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Player") and !body.is_phasing:
-		body.health -= 10
-		print(body.health)
-
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "rig|whack":
@@ -112,9 +107,9 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 
 func _on_static_body_3d_body_entered(body: Node3D) -> void:
-	print(body)
-	if body.is_in_group("Player"):
-		player.health-=10
+	if body.is_in_group("Player") and !body.is_phasing:
+		body.health -= 20
+		print(body.health)
 		
 		
 #these functions are for the team monitor to force a change to all the enemies attached
