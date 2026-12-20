@@ -6,6 +6,9 @@ var states = ["PLAYER_ALERT", "AREA_ALERT","GUARDING_NO_ALERT"]
 
 @export var parent:CharacterBody3D
 
+func _ready() -> void:
+	context_level= "PLAYER_ALERT"
+
 
 func _on_patrol_vision_body_entered(body: Node3D) -> void:
 	if context_level=="GUARDING_NO_ALERT":

@@ -101,12 +101,6 @@ func investigate_trigger(loc):
 
 
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name == "rig|whack":
-		is_attacking = false
-
-
-
 		
 #these functions are for the team monitor to force a change to all the enemies attached
 func enter_attack_mode():
