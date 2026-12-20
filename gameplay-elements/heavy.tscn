@@ -7,9 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://dmfydmdgl0paw" path="res://gameplay-elements/shaders/fresnelgradient.tres" id="4_u4rv4"]
 [ext_resource type="Script" uid="uid://b67xj6wef2lop" path="res://scripts/state.gd" id="5_rcgax"]
 [ext_resource type="Script" uid="uid://caaqxcmdob72w" path="res://scripts/mode_state_machine.gd" id="6_fl3tv"]
+[ext_resource type="Script" uid="uid://cgu5jlc1ecdxk" path="res://scripts/patrolmode.gd" id="7_7u5gc"]
 [ext_resource type="Script" uid="uid://dc2yid6r7i7er" path="res://scripts/heavy/idle.gd" id="7_u4rv4"]
 [ext_resource type="Script" uid="uid://csw7xkut4e0nu" path="res://scripts/heavy/attack_idle.gd" id="8_5y5vu"]
 [ext_resource type="Script" uid="uid://bcw8lgq8vjksu" path="res://scripts/statemachine.gd" id="8_7u5gc"]
+[ext_resource type="Script" uid="uid://im51siwonre1" path="res://scripts/attackmode.gd" id="8_240lu"]
 [ext_resource type="Script" uid="uid://ssq2fmoi8ryp" path="res://scripts/heavy/approach.gd" id="8_354xm"]
 [ext_resource type="Script" uid="uid://di3olxt6teslb" path="res://scripts/patrol_context.gd" id="8_j5uf1"]
 [ext_resource type="Script" uid="uid://b3ywc6w1dai86" path="res://scripts/heavy/attack.gd" id="10_6gqlm"]
@@ -134,19 +136,20 @@ script = ExtResource("6_fl3tv")
 initial_state = NodePath("Patrol")
 
 [node name="Patrol" type="Node" parent="Mode" unique_id=328868608]
-script = ExtResource("5_rcgax")
+script = ExtResource("7_7u5gc")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Attack" type="Node" parent="Mode" unique_id=853256152]
-script = ExtResource("5_rcgax")
+script = ExtResource("8_240lu")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="PatrolStateMachine" type="Node" parent="." unique_id=1698286568 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("8_7u5gc")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="PatrolStateMachine" unique_id=2029845069]
+[node name="Idle" type="Node" parent="PatrolStateMachine" unique_id=2029845069 node_paths=PackedStringArray("enemy")]
 script = ExtResource("7_u4rv4")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="AttackStateMachine" type="Node" parent="." unique_id=484564584 node_paths=PackedStringArray("initial_state")]

@@ -202,16 +202,16 @@ func _physics_process(delta: float) -> void:
 		
 		if is_on_floor():
 			snap()
+		
+		if not is_on_floor():
+			airsnap()
 
 	
 	
 	if (l3_just_pressed and r3_held) or (r3_just_pressed and l3_held) and can_explode:
 		explode()
 			
-			
-	if Input.is_action_just_pressed("floorslam"):
-		if not is_on_floor():
-			airsnap()
+
 	
 	if Input.is_action_just_pressed("fire"):
 		fire()
