@@ -22,6 +22,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cir7rx5sbowwg" path="res://addons/kaykit_prototype_bits/Assets/obj/Cube_Prototype_Small.obj" id="15_u0hem"]
 [ext_resource type="Texture2D" uid="uid://bbprxlsi1wtim" path="res://addons/proto-csgs/textures/red/texture_03.png" id="16_knidj"]
 [ext_resource type="PackedScene" uid="uid://cqf2pi3j3ufbf" path="res://gameplay-elements/death_screen.tscn" id="21_u66yo"]
+[ext_resource type="PackedScene" uid="uid://cms2dqe0t5cjy" path="res://gameplay-elements/static_item.tscn" id="23_g0hbh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_80ttd"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -104,6 +105,13 @@ polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Arr
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_y04a3"]
 points = PackedVector3Array(-2, 0, -2, -2, 0, 2, -2, 0.39996085, -2, 2, 0, -2, -2, 0.39996085, 2, 2, 0, 2, -1.9001566, 0.5, -1.9001566, 2, 0.39996085, -2, -1.9001566, 0.5, 1.899765, 2, 0.39996085, 2, 1.899765, 0.5, -1.9001566, 1.899765, 0.5, 1.899765)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7nec5"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jaj7l"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g0hbh"]
 
 [node name="graybox" type="Node3D" unique_id=779419355]
 script = ExtResource("1_hdle5")
@@ -929,3 +937,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.912704, 1.0372181, -22.07
 mesh = ExtResource("15_u0hem")
 
 [node name="DeathScreen" parent="." unique_id=324362399 instance=ExtResource("21_u66yo")]
+
+[node name="StaticItem" parent="." unique_id=1614586841 instance=ExtResource("23_g0hbh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.84334, 1.004317, -20.623869)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticItem" unique_id=1739270634]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+mesh = SubResource("BoxMesh_7nec5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticItem" unique_id=21173033]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+shape = SubResource("ConvexPolygonShape3D_jaj7l")
+
+[node name="StaticItem2" parent="." unique_id=649156609 instance=ExtResource("23_g0hbh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.509895, 1.1216674, -24.887783)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticItem2" unique_id=1212556138]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+mesh = SubResource("BoxMesh_7nec5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticItem2" unique_id=766248068]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+shape = SubResource("ConvexPolygonShape3D_jaj7l")
+
+[node name="StaticItem3" parent="." unique_id=829970825 instance=ExtResource("23_g0hbh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.53307, 1.6941376, -25.711678)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticItem3" unique_id=1231905993]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+mesh = SubResource("BoxMesh_7nec5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticItem3" unique_id=175647727]
+transform = Transform3D(0.215, 0, 0, 0, 0.215, 0, 0, 0, 0.215, 0, 0.63320494, 0)
+shape = SubResource("ConvexPolygonShape3D_jaj7l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2105045324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.11419, 0.97620225, -12.6058035)
+mesh = SubResource("BoxMesh_g0hbh")

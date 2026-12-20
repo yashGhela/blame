@@ -30,3 +30,10 @@ func _on_body_entered(body: Node3D) -> void:
 		player.spawn_hit_effect(hand)
 		body.reduce_charge(25)
 		player.charge_manager.increase_charge(75)
+	
+	if body.is_in_group("StaticItem"):
+		player.spawn_hit_effect(hand)
+		var hit_dir: Vector3 = (body.global_position - global_position).normalized()
+		hit_dir.y += 0.2 
+		body.impulse(hit_dir, 40.0)
+		

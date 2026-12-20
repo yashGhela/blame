@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player") and !body.is_phasing:
 		print("hitting player")
-		body.health-=10
+		body.health-=15
 		
 
 #these functions are for the team monitor to force a change to all the enemies attached

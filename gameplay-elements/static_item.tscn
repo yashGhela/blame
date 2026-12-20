@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cms2dqe0t5cjy"]
+
+[ext_resource type="Script" uid="uid://bolcb6vkucpac" path="res://scripts/static_item.gd" id="1_j8m8c"]
+
+[node name="StaticItem" type="RigidBody3D" unique_id=1614586841 groups=["StaticItem"]]
+script = ExtResource("1_j8m8c")
