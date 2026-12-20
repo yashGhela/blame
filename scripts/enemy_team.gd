@@ -25,7 +25,7 @@ func set_context():
 
 func collect_enemies(node:Node):
 	for child in node.get_children():
-		print("Checking: ", child.name)
+		
 
 
 		if child.is_in_group("Enemy"):
