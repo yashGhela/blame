@@ -364,6 +364,14 @@ func fire():
 		return
 	
 	
+	var target= enemy_detector.get_closest_enemy()
+	
+	
+	var disttotar= global_position.distance_to(target.global_position)
+	
+	if disttotar>20.0:
+		return
+	
 	fire_shots-=1
 	
 	bulletinst = bullet.instantiate()
@@ -373,7 +381,8 @@ func fire():
 	
 	bulletinst.global_position = global_position
 	
-	var target= enemy_detector.get_closest_enemy()
+	
+	
 	
 	var tween = create_tween()
 	
@@ -405,80 +414,6 @@ func fire():
 				fire_shots=6
 		)
 		
-
-func floorslam():
-	is_floorslamming=  true
-	
-	if floorcast.is_colliding():
-		var collider = floorcast.get_collider()
-		
-		
-		
-		if collider and collider.is_in_group("Floor") and is_floorslamming:
-			var collision_point = floorcast.get_collision_point()
-			var collision_normal = floorcast.get_collision_normal()
-			
-			
-			var target_position = collision_point + (collision_point *0.1)
-			var tween = create_tween()
-			tween.set_trans(Tween.TRANS_SINE)
-			tween.set_ease(Tween.EASE_OUT)
-			
-			
-
-			tween.tween_property(
-				self,
-				"global_position",
-				target_position,
-				0.4
-			)
-			
-			play_action("larsv1animations/floorslam")
-			
-			
-			
-			var look_direction = collision_point + body.global_position
-			look_direction.y = 0
-
-			var target_angle = atan2(
-				look_direction.x,
-				look_direction.z
-			)
-
-			var rotation_tween = create_tween()
-			rotation_tween.set_trans(Tween.TRANS_SINE)
-			rotation_tween.set_ease(Tween.EASE_OUT)
-
-			rotation_tween.tween_property(
-				body,
-				"rotation:y",
-				target_angle + deg_to_rad(90),
-				0.4
-			)
-
-			await tween.finished
-			
-			
-			# Make sure we don't continue if something interrupted the snap
-			if not is_floorslamming:
-				return
-
-			velocity = Vector3.ZERO
-			
-			
-			# Play attack
-			basicanims.play("floorslam")
-			
-		
-		await get_tree().create_timer(0.5).timeout
-
-		if is_floorslamming:
-			is_floorslamming = false
-			action_locked = false
-			is_attacking = false
-			animation_player.speed_scale = 1.0
-			velocity = Vector3.ZERO
-
 
 
 
@@ -745,6 +680,7 @@ func _on_explodecol_body_entered(body: Node3D) -> void:
 		var kd = global_position.direction_to(body.global_position)
 		kd.y=0;
 		var kv = 20
+		body.set_stun()
 		body.get_knockback(kd,kv,60)
 		
 

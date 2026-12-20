@@ -14,11 +14,10 @@ func _process(delta: float) -> void:
 	
 	if charge >= burnoutmodeval:
 		Signalbus.burnoutmode.emit()
-		timeout(4)
+		timeout(3)
 		state_label.text = "burnt out"
 	elif charge >= explosivemodeval:
 		Signalbus.explosivemode.emit()
-		timeout(6)
 		state_label.text = "explosive mode"
 	elif charge >= hardmodeval:
 		Signalbus.hardmode.emit()

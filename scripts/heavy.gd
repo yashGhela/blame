@@ -4,9 +4,10 @@ var health = 150
 
 @onready var ap: AnimationPlayer = $AnimationPlayer
 
-@onready var progress_bar: ProgressBar = $SubViewport/ProgressBar
+
 @onready var navagent: NavigationAgent3D = $NavigationAgent3D
 
+@onready var progress_bar: ProgressBar = $SubViewport/ProgressBar
 
 @export var kd = 25.0
 var timeshit= 0

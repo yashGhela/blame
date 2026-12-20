@@ -29,4 +29,4 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Charger"):
 		player.spawn_hit_effect(hand)
 		body.reduce_charge(25)
-		player.charge_manager.increase_charge(50)
+		player.charge_manager.increase_charge(75)
