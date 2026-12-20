@@ -7,7 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://dmfydmdgl0paw" path="res://gameplay-elements/shaders/fresnelgradient.tres" id="4_u4rv4"]
 [ext_resource type="Script" uid="uid://b67xj6wef2lop" path="res://scripts/state.gd" id="5_rcgax"]
 [ext_resource type="Script" uid="uid://dc2yid6r7i7er" path="res://scripts/heavy/idle.gd" id="7_u4rv4"]
+[ext_resource type="Script" uid="uid://csw7xkut4e0nu" path="res://scripts/heavy/attack_idle.gd" id="8_5y5vu"]
+[ext_resource type="Script" uid="uid://ssq2fmoi8ryp" path="res://scripts/heavy/approach.gd" id="8_354xm"]
 [ext_resource type="Script" uid="uid://di3olxt6teslb" path="res://scripts/patrol_context.gd" id="8_j5uf1"]
+[ext_resource type="Script" uid="uid://b3ywc6w1dai86" path="res://scripts/heavy/attack.gd" id="10_6gqlm"]
+[ext_resource type="Script" uid="uid://ch1rsu35p7wcg" path="res://scripts/heavy/stun.gd" id="11_d27kh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j5uf1"]
 render_priority = 0
@@ -103,6 +107,7 @@ size = Vector3(1, 1, 3.5625)
 script = ExtResource("1_dfhtf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1210085867]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("BoxMesh_jtcld")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=562380560]
@@ -115,6 +120,7 @@ mesh = SubResource("BoxMesh_dfhtf")
 shape = SubResource("BoxShape3D_n4al2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1310916133]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_n4al2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1579313101]
@@ -138,24 +144,24 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="AttackStateMachine" type="Node" parent="." unique_id=484564584]
 
-[node name="Approach" type="Node" parent="AttackStateMachine" unique_id=329009120]
-script = ExtResource("5_rcgax")
+[node name="Approach" type="Node" parent="AttackStateMachine" unique_id=329009120 node_paths=PackedStringArray("enemy")]
+script = ExtResource("8_354xm")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="Idle" type="Node" parent="AttackStateMachine" unique_id=2078848807]
-script = ExtResource("5_rcgax")
+[node name="Idle" type="Node" parent="AttackStateMachine" unique_id=2078848807 node_paths=PackedStringArray("enemy")]
+script = ExtResource("8_5y5vu")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="Attack" type="Node" parent="AttackStateMachine" unique_id=557028336]
-script = ExtResource("5_rcgax")
+[node name="Attack" type="Node" parent="AttackStateMachine" unique_id=557028336 node_paths=PackedStringArray("enemy")]
+script = ExtResource("10_6gqlm")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="Cooldown" type="Node" parent="AttackStateMachine" unique_id=280836390]
-script = ExtResource("5_rcgax")
-metadata/_custom_type_script = "uid://b67xj6wef2lop"
-
-[node name="Stun" type="Node" parent="AttackStateMachine" unique_id=353986818]
-script = ExtResource("5_rcgax")
+[node name="Stun" type="Node" parent="AttackStateMachine" unique_id=353986818 node_paths=PackedStringArray("enemy")]
+script = ExtResource("11_d27kh")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Block" type="Node" parent="AttackStateMachine" unique_id=244560527]
@@ -167,15 +173,7 @@ transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 1.1932182, 0)
 texture = SubResource("ViewportTexture_dfhtf")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=2014747972]
-size = Vector2i(180, 102)
-
-[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=2120479428]
-offset_right = 183.0
-offset_bottom = 27.0
-theme_override_styles/background = SubResource("StyleBoxFlat_u4rv4")
-theme_override_styles/fill = SubResource("StyleBoxFlat_j5uf1")
-rounded = true
-show_percentage = false
+size = Vector2i(256, 102)
 
 [node name="stateLabel" type="Label" parent="SubViewport" unique_id=438915212]
 offset_left = -2.0
@@ -193,6 +191,16 @@ offset_bottom = 105.0
 theme_override_font_sizes/font_size = 26
 text = "subState"
 
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=2120479428]
+offset_right = 256.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_u4rv4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j5uf1")
+max_value = 150.0
+page = 150.0
+rounded = true
+show_percentage = false
+
 [node name="Timer" type="Timer" parent="." unique_id=1166711649]
 
 [node name="PatrolVision" type="Area3D" parent="." unique_id=184625213]
@@ -202,8 +210,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3338287, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.238413)
 shape = SubResource("BoxShape3D_u4rv4")
 
-[node name="PatrolContext" type="Node" parent="." unique_id=927973889 node_paths=PackedStringArray("parent")]
+[node name="PatrolContext" type="Node" parent="." unique_id=927973889]
 script = ExtResource("8_j5uf1")
-parent = NodePath("")
 
 [connection signal="body_entered" from="MeshInstance3D/MeshInstance3D/hitzone" to="." method="_on_hitzone_body_entered"]
+[connection signal="body_entered" from="PatrolVision" to="PatrolContext" method="_on_patrol_vision_body_entered"]

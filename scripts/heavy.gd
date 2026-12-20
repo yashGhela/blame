@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var health = 100
+var health = 150
 
 @onready var ap: AnimationPlayer = $AnimationPlayer
 
