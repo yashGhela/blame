@@ -39,7 +39,7 @@ var inv_loc
 @onready var patrol: State = $Mode/Patrol
 @onready var mode: Node = $Mode
 
-@export var state_label: Label
+@onready var state_label: Label = $SubViewport/stateLabel
 @onready var sub_state_label: Label = $SubViewport/subStateLabel
 
 

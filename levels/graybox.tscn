@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dcrjfth2dc3mh" path="res://gameplay-elements/monitor.tscn" id="11_b1vc1"]
 [ext_resource type="PackedScene" uid="uid://hdtdcvfqal1f" path="res://gameplay-elements/battery.tscn" id="12_rvvv2"]
 [ext_resource type="PackedScene" uid="uid://c6xmcc5jut7oa" path="res://gameplay-elements/modelfiles/railing.tscn" id="13_3lb85"]
+[ext_resource type="PackedScene" uid="uid://doo4dfjcrvsem" path="res://gameplay-elements/heavy.tscn" id="13_gnide"]
 [ext_resource type="PackedScene" uid="uid://bfe56gkiwmo8g" path="res://gameplay-elements/charger.tscn" id="14_d52os"]
 [ext_resource type="PackedScene" uid="uid://bomt67huji13r" path="res://gameplay-elements/dist_object.tscn" id="15_dg0o1"]
 [ext_resource type="PackedScene" uid="uid://bqp1t5oxvej21" path="res://gameplay-elements/enemy_team.tscn" id="15_ff7h8"]
@@ -534,6 +535,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.453125, 1.999999, -26.612
 pathStart = NodePath("strikerStart")
 
 [node name="strikerStart" type="Node3D" parent="Team1/Striker" unique_id=1606240699]
+
+[node name="Heavy" parent="Team1" unique_id=1481859671 node_paths=PackedStringArray("pathStart") instance=ExtResource("13_gnide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.55928, 1.9699981, -22.097328)
+pathStart = NodePath("heavStart")
+
+[node name="heavStart" type="Node3D" parent="Team1/Heavy" unique_id=1035190539]
 
 [node name="Team2" type="Node" parent="." unique_id=625737230]
 script = ExtResource("8_y04a3")
