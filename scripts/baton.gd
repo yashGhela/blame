@@ -108,7 +108,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 func _on_static_body_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player") and !body.is_phasing:
-		body.health -= 20
+		body.health -= 10
 		print(body.health)
 		
 		

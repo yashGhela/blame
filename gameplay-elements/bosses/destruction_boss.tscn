@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cxkahe6u325xi" path="res://gameplay-elements/shaders/colorgradient.tres" id="3_jou3x"]
 [ext_resource type="Texture2D" uid="uid://dmfydmdgl0paw" path="res://gameplay-elements/shaders/fresnelgradient.tres" id="4_rctro"]
 [ext_resource type="Script" uid="uid://b67xj6wef2lop" path="res://scripts/state.gd" id="5_aggvx"]
+[ext_resource type="Script" uid="uid://bcw8lgq8vjksu" path="res://scripts/statemachine.gd" id="5_jou3x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ydw10"]
 render_priority = 0
@@ -35,8 +36,9 @@ mesh = SubResource("CapsuleMesh_ecx4i")
 shape = SubResource("ConvexPolygonShape3D_aggvx")
 
 [node name="AttackStateMachine" type="Node" parent="." unique_id=1181361798]
+script = ExtResource("5_jou3x")
 
-[node name="Follow" type="Node" parent="AttackStateMachine" unique_id=1073081987]
+[node name="Hover" type="Node" parent="AttackStateMachine" unique_id=1073081987]
 script = ExtResource("5_aggvx")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
@@ -44,6 +46,37 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 script = ExtResource("5_aggvx")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="Burst" type="Node" parent="AttackStateMachine" unique_id=1817745850]
+[node name="Erupt" type="Node" parent="AttackStateMachine" unique_id=1817745850]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="LowerGravity" type="Node" parent="AttackStateMachine" unique_id=483536659]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="IncreaseGravity" type="Node" parent="AttackStateMachine" unique_id=1925677650]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Cooldown" type="Node" parent="AttackStateMachine" unique_id=1175471654]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Stun" type="Node" parent="AttackStateMachine" unique_id=332948067]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="ChaseStateMachine" type="Node" parent="." unique_id=1409231537]
+script = ExtResource("5_jou3x")
+
+[node name="Follow" type="Node" parent="ChaseStateMachine" unique_id=448340563]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Burst" type="Node" parent="ChaseStateMachine" unique_id=727836718]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="DestroyPlatform" type="Node" parent="ChaseStateMachine" unique_id=560584769]
 script = ExtResource("5_aggvx")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"

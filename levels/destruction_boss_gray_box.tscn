@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://bsjy7ybyoch1v"]
+
+[ext_resource type="Texture2D" uid="uid://c12rgicks8vt4" path="res://addons/proto-csgs/textures/dark/texture_08.png" id="1_to1iw"]
+[ext_resource type="ArrayMesh" uid="uid://3gp6i8fa88ye" path="res://addons/kaykit_prototype_bits/Assets/obj/Cube_Prototype_Large_B.obj" id="2_fku27"]
+[ext_resource type="ArrayMesh" uid="uid://cjrtrudxblp36" path="res://addons/kaykit_prototype_bits/Assets/obj/Primitive_Cube_Small.obj" id="3_i2atf"]
+[ext_resource type="PackedScene" uid="uid://jnvqihnyne4h" path="res://gameplay-elements/playerthirdpers.tscn" id="4_28281"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ve4au"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_qvpet"]
+sky_material = SubResource("ProceduralSkyMaterial_ve4au")
+
+[sub_resource type="Environment" id="Environment_8etk5"]
+background_mode = 2
+sky = SubResource("Sky_qvpet")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y04a3"]
+albedo_texture = ExtResource("1_to1iw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_fku27"]
+material = SubResource("StandardMaterial3D_y04a3")
+size = Vector3(400, 1, 400)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_i2atf"]
+data = PackedVector3Array(-200, 0.5, 200, 200, 0.5, 200, -200, -0.5, 200, 200, 0.5, 200, 200, -0.5, 200, -200, -0.5, 200, 200, 0.5, -200, -200, 0.5, -200, 200, -0.5, -200, -200, 0.5, -200, -200, -0.5, -200, 200, -0.5, -200, 200, 0.5, 200, 200, 0.5, -200, 200, -0.5, 200, 200, 0.5, -200, 200, -0.5, -200, 200, -0.5, 200, -200, 0.5, -200, -200, 0.5, 200, -200, -0.5, -200, -200, 0.5, 200, -200, -0.5, 200, -200, -0.5, -200, 200, 0.5, 200, -200, 0.5, 200, 200, 0.5, -200, -200, 0.5, 200, -200, 0.5, -200, 200, 0.5, -200, -200, -0.5, 200, 200, -0.5, 200, -200, -0.5, -200, 200, -0.5, 200, 200, -0.5, -200, -200, -0.5, -200)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i2atf"]
+points = PackedVector3Array(1.899765, 4, 1.899765, 2, 3.899765, 1.899765, 1.899765, 4, -1.9001566, -1.9001566, 4, 1.899765, 1.899765, 3.899765, 2, 2, 3.899765, -1.9001566, 2, 0.09984338, 1.899765, 1.899765, 3.899765, -2, -1.9001566, 4, -1.9001566, -2, 3.899765, 1.899765, -1.9001566, 3.899765, 2, 1.899765, 0.09984338, 2, 2, 0.09984338, -1.9001566, 1.899765, 0, 1.899765, 1.899765, 0.09984338, -2, -1.9001566, 3.899765, -2, -2, 3.899765, -1.9001566, -2, 0.09984338, 1.899765, -1.9001566, 0.09984338, 2, 1.899765, 0, -1.9001566, -1.9001566, 0, 1.899765, -1.9001566, 0.09984338, -2, -2, 0.09984338, -1.9001566, -1.9001566, 0, -1.9001566)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2atf"]
+size = Vector3(40, 20, 40)
+
+[node name="DestructionBossGrayBox" type="Node3D" unique_id=1316966428]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1179576009]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=900742780]
+environment = SubResource("Environment_8etk5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1809105968 groups=["Floor"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12722778, 0, 0.016983032)
+mesh = SubResource("BoxMesh_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=344101435]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=584233388]
+shape = SubResource("ConcavePolygonShape3D_i2atf")
+
+[node name="triggerzoneset" type="Node3D" parent="." unique_id=1336580339]
+
+[node name="CubePrototypeLargeB" type="MeshInstance3D" parent="triggerzoneset" unique_id=807121623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.698531, 0.46526098, -0.8105297)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB" unique_id=1145959138]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB/StaticBody3D" unique_id=423353179]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB10" type="MeshInstance3D" parent="triggerzoneset" unique_id=1912083483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.1886, 0.46526098, -9.698746)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB10" unique_id=1061030066]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB10/StaticBody3D" unique_id=2093361944]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB12" type="MeshInstance3D" parent="triggerzoneset" unique_id=1773406875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.90616, 0.46526098, 2.228983)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB12" unique_id=1782452027]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB12/StaticBody3D" unique_id=2057487642]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB13" type="MeshInstance3D" parent="triggerzoneset" unique_id=1567091456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.88774, 0.46526098, 17.683727)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB13" unique_id=1848463753]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB13/StaticBody3D" unique_id=25415356]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB11" type="MeshInstance3D" parent="triggerzoneset" unique_id=1347657433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.458466, 0.46526098, 19.8388)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB11" unique_id=243355298]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB11/StaticBody3D" unique_id=1201591418]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB2" type="MeshInstance3D" parent="triggerzoneset" unique_id=1859251683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.684207, 0.46526098, 12.106796)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB2" unique_id=1853237076]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB2/StaticBody3D" unique_id=2014704780]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB4" type="MeshInstance3D" parent="triggerzoneset" unique_id=56589454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43624496, 0.46526098, -14.369427)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB4" unique_id=369733203]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB4/StaticBody3D" unique_id=1782976999]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB5" type="MeshInstance3D" parent="triggerzoneset" unique_id=996529284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.085216, 0.46526098, -17.912043)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB5" unique_id=1884151111]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB5/StaticBody3D" unique_id=339310068]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB5/StaticBody3D" unique_id=200402858]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB6" type="MeshInstance3D" parent="triggerzoneset" unique_id=2091357640]
+transform = Transform3D(6.2489758, 0, 0, 0, 1, 0, 0, 0, 1, 31.455238, 0.46526098, -17.912043)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB6" unique_id=974941942]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB6/StaticBody3D" unique_id=900209676]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB6/StaticBody3D" unique_id=467114297]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB7" type="MeshInstance3D" parent="triggerzoneset" unique_id=2068938687]
+transform = Transform3D(6.2489758, 0, 0, 0, 1, 0, 0, 0, 1, 31.455238, 0.46526098, -5.9865437)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB7" unique_id=715933647]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB7/StaticBody3D" unique_id=1173690207]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB7/StaticBody3D" unique_id=605469804]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB8" type="MeshInstance3D" parent="triggerzoneset" unique_id=1821167243]
+transform = Transform3D(6.2489758, 0, 0, 0, 1, 0, 0, 0, 1, -36.74687, 0.46526098, 15.739573)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB8" unique_id=1222729029]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB8/StaticBody3D" unique_id=1684687241]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB8/StaticBody3D" unique_id=1018210285]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB9" type="MeshInstance3D" parent="triggerzoneset" unique_id=1760943162]
+transform = Transform3D(6.2489758, 0, 0, 0, 1, 0, 0, 0, 1, -36.74687, 0.46526098, 1.1883411)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB9" unique_id=1560364642]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB9/StaticBody3D" unique_id=1228321580]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB9/StaticBody3D" unique_id=1724649090]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="CubePrototypeLargeB3" type="MeshInstance3D" parent="triggerzoneset" unique_id=360992453]
+transform = Transform3D(1, 0, 0, 0, 1.4576674, 0, 0, 0, 1, 8.160507, 0.46526098, 4.1220727)
+mesh = ExtResource("2_fku27")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="triggerzoneset/CubePrototypeLargeB3" unique_id=465416770]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="triggerzoneset/CubePrototypeLargeB3/StaticBody3D" unique_id=726831323]
+shape = SubResource("ConvexPolygonShape3D_i2atf")
+
+[node name="PrimitiveCubeSmall" type="MeshInstance3D" parent="triggerzoneset" unique_id=703910748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.030913, 0.5, -5.7330465)
+mesh = ExtResource("3_i2atf")
+
+[node name="TriggerZone" type="Area3D" parent="." unique_id=181942214]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerZone" unique_id=2063825373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4025793, -0.8596411)
+shape = SubResource("BoxShape3D_i2atf")
+
+[node name="Playerthirdpers" parent="." unique_id=1172021385 instance=ExtResource("4_28281")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 47.695267, 2.1394596, -9.65494)
