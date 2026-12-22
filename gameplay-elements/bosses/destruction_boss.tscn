@@ -80,3 +80,13 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 [node name="DestroyPlatform" type="Node" parent="ChaseStateMachine" unique_id=560584769]
 script = ExtResource("5_aggvx")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Mode" type="Node" parent="." unique_id=2047434137]
+
+[node name="Chase" type="Node" parent="Mode" unique_id=1222333819]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Attack" type="Node" parent="Mode" unique_id=671450546]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
