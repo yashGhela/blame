@@ -8,8 +8,15 @@
 [ext_resource type="Script" uid="uid://b67xj6wef2lop" path="res://scripts/state.gd" id="5_aggvx"]
 [ext_resource type="Script" uid="uid://bcw8lgq8vjksu" path="res://scripts/statemachine.gd" id="5_jou3x"]
 [ext_resource type="Script" uid="uid://di5n0rv57a35p" path="res://scripts/destructionboss/follow.gd" id="7_2mppa"]
+[ext_resource type="Script" uid="uid://dabqjc5sd6tyh" path="res://scripts/destructionboss/hover.gd" id="7_2sptw"]
 [ext_resource type="Script" uid="uid://cgu5jlc1ecdxk" path="res://scripts/patrolmode.gd" id="7_rctro"]
+[ext_resource type="Script" uid="uid://c6h15q8s0r2kf" path="res://scripts/destructionboss/shoot.gd" id="8_8ywcg"]
 [ext_resource type="Script" uid="uid://im51siwonre1" path="res://scripts/attackmode.gd" id="8_ydw10"]
+[ext_resource type="Script" uid="uid://csh44n4201yir" path="res://scripts/destructionboss/burst.gd" id="9_438tp"]
+[ext_resource type="Script" uid="uid://hdagp6gwsro7" path="res://scripts/erupt.gd" id="9_2552b"]
+[ext_resource type="Script" uid="uid://l5g7vii6w5ef" path="res://scripts/destructionboss/knock_back.gd" id="9_g2owx"]
+[ext_resource type="Script" uid="uid://l0gmcu36ptmr" path="res://scripts/destructionboss/approach.gd" id="9_xcrrf"]
+[ext_resource type="Script" uid="uid://d4m1vk3bwl6ct" path="res://scripts/destructionboss/destroy_platform.gd" id="10_6ccwt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ydw10"]
 render_priority = 0
@@ -45,15 +52,15 @@ script = ExtResource("5_jou3x")
 initial_state = NodePath("Hover")
 
 [node name="Hover" type="Node" parent="AttackStateMachine" unique_id=1073081987]
-script = ExtResource("5_aggvx")
+script = ExtResource("7_2sptw")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Shoot" type="Node" parent="AttackStateMachine" unique_id=1278337245]
-script = ExtResource("5_aggvx")
+script = ExtResource("8_8ywcg")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Erupt" type="Node" parent="AttackStateMachine" unique_id=1817745850]
-script = ExtResource("5_aggvx")
+script = ExtResource("9_2552b")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="LowerGravity" type="Node" parent="AttackStateMachine" unique_id=483536659]
@@ -72,20 +79,35 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 script = ExtResource("5_aggvx")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
+[node name="DestroyFloor" type="Node" parent="AttackStateMachine" unique_id=480919766]
+script = ExtResource("5_aggvx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="Approach" type="Node" parent="AttackStateMachine" unique_id=1769066610]
+script = ExtResource("9_xcrrf")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="KnockBack" type="Node" parent="AttackStateMachine" unique_id=1406652968]
+script = ExtResource("9_g2owx")
+metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
 [node name="ChaseStateMachine" type="Node" parent="." unique_id=1409231537 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_jou3x")
 initial_state = NodePath("Follow")
 
-[node name="Follow" type="Node" parent="ChaseStateMachine" unique_id=448340563]
+[node name="Follow" type="Node" parent="ChaseStateMachine" unique_id=448340563 node_paths=PackedStringArray("enemy")]
 script = ExtResource("7_2mppa")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="Burst" type="Node" parent="ChaseStateMachine" unique_id=727836718]
-script = ExtResource("5_aggvx")
+[node name="Burst" type="Node" parent="ChaseStateMachine" unique_id=727836718 node_paths=PackedStringArray("enemy")]
+script = ExtResource("9_438tp")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="DestroyPlatform" type="Node" parent="ChaseStateMachine" unique_id=560584769]
-script = ExtResource("5_aggvx")
+[node name="DestroyPlatform" type="Node" parent="ChaseStateMachine" unique_id=560584769 node_paths=PackedStringArray("enemy")]
+script = ExtResource("10_6ccwt")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Mode" type="Node" parent="." unique_id=2047434137]
@@ -97,3 +119,5 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 [node name="Attack" type="Node" parent="Mode" unique_id=671450546]
 script = ExtResource("8_ydw10")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1075288822]

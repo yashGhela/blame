@@ -6,6 +6,8 @@ extends CharacterBody3D
 
 
 @onready var stun: State = $AttackStateMachine/Stun
+@onready var destroy_platform: Node = $ChaseStateMachine/DestroyPlatform
+@onready var destroy_floor: State = $AttackStateMachine/DestroyFloor
 
 
 @onready var mode: Node = $Mode
@@ -19,6 +21,15 @@ var mv: Vector3 = Vector3.ZERO
 var health:=240
 
 @export var vulnerable :=false
+
+@onready var ap: AnimationPlayer = $AnimationPlayer
+
+func _ready() -> void:
+	Signalbus.connect("trigger_dest_plat", on_destroy_plat)
+	Signalbus.connect("trigger_attack_arena", on_attack_arena)
+	Signalbus.connect("trigger_phase_dest", on_attack_phase_dest)
+
+
 
 func _physics_process(delta: float) -> void:
 
@@ -48,3 +59,15 @@ func get_knockback(direction, force,damage):
 	
 func set_stun():
 	attack_state_machine.current_state = stun
+
+func on_destroy_plat():
+	mode.current_state = chase
+	chase_state_machine.current_state = destroy_platform
+
+func on_attack_arena():
+	mode.current_state = attack
+
+func on_attack_phase_dest():
+	mode.current_state= attack
+	attack_state_machine.current_state= destroy_floor
+	
