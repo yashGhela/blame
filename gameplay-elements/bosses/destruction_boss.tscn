@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://dnelhpbniwjh4" path="res://scripts/destructionboss/increase_gravity.gd" id="11_q5bm2"]
 [ext_resource type="Script" uid="uid://ntio60h0yyqh" path="res://scripts/destructionboss/stun.gd" id="12_sdylj"]
 [ext_resource type="Script" uid="uid://caaqxcmdob72w" path="res://scripts/mode_state_machine.gd" id="16_gevdy"]
+[ext_resource type="Script" uid="uid://dfgy1dvvcqsh4" path="res://scripts/crush.gd" id="17_13pd1"]
 [ext_resource type="Script" uid="uid://dwcytg0t1c8wo" path="res://scripts/chase_mode.gd" id="17_gevdy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ydw10"]
@@ -108,7 +109,7 @@ enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Crush" type="Node" parent="AttackStateMachine" unique_id=1812891905]
-script = ExtResource("5_aggvx")
+script = ExtResource("17_13pd1")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="ChaseStateMachine" type="Node" parent="." unique_id=1409231537 node_paths=PackedStringArray("initial_state")]
