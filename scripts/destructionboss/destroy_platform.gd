@@ -14,3 +14,7 @@ func enter():
 		return
 	ap.play("dest_plat")
 	
+	await ap.animation_finished
+	
+	transition_to("Chase")
+	

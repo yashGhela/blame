@@ -4,6 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://3gp6i8fa88ye" path="res://addons/kaykit_prototype_bits/Assets/obj/Cube_Prototype_Large_B.obj" id="2_fku27"]
 [ext_resource type="ArrayMesh" uid="uid://cjrtrudxblp36" path="res://addons/kaykit_prototype_bits/Assets/obj/Primitive_Cube_Small.obj" id="3_i2atf"]
 [ext_resource type="PackedScene" uid="uid://jnvqihnyne4h" path="res://gameplay-elements/playerthirdpers.tscn" id="4_28281"]
+[ext_resource type="PackedScene" uid="uid://vq3krftv213v" path="res://gameplay-elements/bosses/destruction_boss.tscn" id="5_ve4au"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ve4au"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -198,3 +199,6 @@ shape = SubResource("BoxShape3D_i2atf")
 
 [node name="Playerthirdpers" parent="." unique_id=1172021385 instance=ExtResource("4_28281")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 47.695267, 2.1394596, -9.65494)
+
+[node name="DestructionBoss" parent="." unique_id=2141409100 instance=ExtResource("5_ve4au")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.36181, 1.5, -9.015736)

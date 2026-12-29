@@ -26,13 +26,13 @@ func enter():
 	player = get_tree().get_first_node_in_group("Player")
 	
 	has_shot = false
-	wait_done = true
+	
 	
 	
 
 func hit():
 	
-	wait_done=false
+	
 	if has_shot:
 		return
 	
