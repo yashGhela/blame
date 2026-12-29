@@ -50,6 +50,15 @@ radius = 18.183023
 [sub_resource type="SphereShape3D" id="SphereShape3D_sdylj"]
 radius = 18.399479
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13pd1"]
+bg_color = Color(0.20885223, 0.21486989, 0.24036837, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5416o"]
+bg_color = Color(0.71084154, 0.2374247, 0.23473942, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d7b8i"]
+viewport_path = NodePath("SubViewport")
+
 [node name="DestructionBoss" type="CharacterBody3D" unique_id=2141409100]
 script = ExtResource("1_ecx4i")
 
@@ -78,12 +87,14 @@ script = ExtResource("9_2552b")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="LowerGravity" type="Node" parent="AttackStateMachine" unique_id=483536659]
+[node name="LowerGravity" type="Node" parent="AttackStateMachine" unique_id=483536659 node_paths=PackedStringArray("enemy")]
 script = ExtResource("10_herrp")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="IncreaseGravity" type="Node" parent="AttackStateMachine" unique_id=1925677650]
+[node name="IncreaseGravity" type="Node" parent="AttackStateMachine" unique_id=1925677650 node_paths=PackedStringArray("enemy")]
 script = ExtResource("11_q5bm2")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Cooldown" type="Node" parent="AttackStateMachine" unique_id=1175471654]
@@ -94,8 +105,9 @@ metadata/_custom_type_script = "uid://b67xj6wef2lop"
 script = ExtResource("12_sdylj")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="DestroyFloor" type="Node" parent="AttackStateMachine" unique_id=480919766]
+[node name="DestroyFloor" type="Node" parent="AttackStateMachine" unique_id=480919766 node_paths=PackedStringArray("enemy")]
 script = ExtResource("11_dx5hw")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="Approach" type="Node" parent="AttackStateMachine" unique_id=1769066610 node_paths=PackedStringArray("enemy")]
@@ -108,8 +120,9 @@ script = ExtResource("9_g2owx")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
-[node name="Crush" type="Node" parent="AttackStateMachine" unique_id=1812891905]
+[node name="Crush" type="Node" parent="AttackStateMachine" unique_id=1812891905 node_paths=PackedStringArray("enemy")]
 script = ExtResource("17_13pd1")
+enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://b67xj6wef2lop"
 
 [node name="ChaseStateMachine" type="Node" parent="." unique_id=1409231537 node_paths=PackedStringArray("initial_state")]
@@ -156,3 +169,35 @@ disabled = true
 [node name="IGZcol" type="CollisionShape3D" parent="IncreaseGravityZone" unique_id=326932469]
 shape = SubResource("SphereShape3D_sdylj")
 disabled = true
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1063914512]
+size = Vector2i(180, 102)
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=1860954284]
+offset_right = 183.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_13pd1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5416o")
+max_value = 75.0
+rounded = true
+show_percentage = false
+
+[node name="stateLabel" type="Label" parent="SubViewport" unique_id=2127941388]
+offset_left = -2.0
+offset_top = 30.0
+offset_right = 115.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 30
+text = "NoState"
+
+[node name="subStateLabel" type="Label" parent="SubViewport" unique_id=172831363]
+offset_left = 2.0
+offset_top = 69.0
+offset_right = 112.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 26
+text = "subState"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1040795780]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 1.2536323, 0)
+texture = SubResource("ViewportTexture_d7b8i")

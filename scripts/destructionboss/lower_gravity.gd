@@ -3,7 +3,7 @@ extends State
 
 @export var enemy:CharacterBody3D
 var player
-@export var follow_speed:= 10
+
 
 var dist_to_play
 @onready var lg_zcol: CollisionShape3D = $"../../LowerGravityZone/LGZcol"

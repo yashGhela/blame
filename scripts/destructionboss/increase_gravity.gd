@@ -3,7 +3,7 @@ extends State
 
 @export var enemy:CharacterBody3D
 var player
-@export var follow_speed:= 10
+
 
 @onready var ig_zcol: CollisionShape3D = $"../../IncreaseGravityZone/IGZcol"
 

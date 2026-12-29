@@ -24,11 +24,25 @@ var health:=240
 
 @onready var ap: AnimationPlayer = $AnimationPlayer
 
+
+@onready var state_label: Label = $SubViewport/stateLabel
+@onready var sub_state_label: Label = $SubViewport/subStateLabel
+
+
 func _ready() -> void:
 	Signalbus.connect("trigger_dest_plat", on_destroy_plat)
 	Signalbus.connect("trigger_attack_arena", on_attack_arena)
 	Signalbus.connect("trigger_phase_dest", on_attack_phase_dest)
 
+
+func _process(delta: float) -> void:
+	state_label.text= mode.current_state.name
+	
+	if mode.current_state==chase:
+		sub_state_label.text = chase_state_machine.current_state.name
+	else:
+		if attack_state_machine.current_state != null:
+			sub_state_label.text = attack_state_machine.current_state.name
 
 
 func _physics_process(delta: float) -> void:
