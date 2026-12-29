@@ -12,5 +12,6 @@ func enter():
 	if !player:
 		return
 	ap.play("burst")
+	
 	if ap.animation_finished:
 		transition_to("Follow")

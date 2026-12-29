@@ -201,4 +201,4 @@ shape = SubResource("BoxShape3D_i2atf")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 47.695267, 2.1394596, -9.65494)
 
 [node name="DestructionBoss" parent="." unique_id=2141409100 instance=ExtResource("5_ve4au")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.36181, 1.5, -9.015736)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.25068, 1.5, -9.015736)
